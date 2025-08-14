@@ -218,3 +218,82 @@ Requirements:
         template_index = (student_num - 1) % len(templates)
         
         return templates[template_index]
+    
+    def generate_answer_key(self, topic, questions, difficulty):
+        """Generate answer key for the lab questions"""
+        if not questions:
+            raise ValueError("No questions provided for answer key generation")
+        
+        # Create prompt for answer key generation
+        questions_text = "\n".join([f"{i+1}. {q['question']}" for i, q in enumerate(questions)])
+        
+        user_prompt = f"""Generate a comprehensive answer key for these {difficulty.lower()}-level lab experiment questions about {topic}.
+
+Questions:
+{questions_text}
+
+For each question, provide:
+1. Expected answer/solution approach
+2. Key concepts being tested
+3. Common student mistakes to watch for
+4. Acceptable alternative answers
+
+Format as a clear, structured answer key suitable for teachers."""
+
+        try:
+            response = self.client.chat.completions.create(
+                model="gpt-3.5-turbo",
+                messages=[
+                    {"role": "system", "content": "You are an experienced lab instructor creating detailed answer keys for student assessments. Provide comprehensive, accurate answers with educational insights."},
+                    {"role": "user", "content": user_prompt}
+                ],
+                max_tokens=1000,
+                temperature=0.3  # Lower temperature for more consistent answers
+            )
+            
+            return response.choices[0].message.content.strip() if response.choices[0].message.content else "Unable to generate answer key"
+            
+        except Exception as e:
+            raise Exception(f"Answer key generation failed: {str(e)}")
+    
+    def generate_marking_scheme(self, topic, questions, difficulty, total_marks=100):
+        """Generate marking scheme for the lab questions"""
+        if not questions:
+            raise ValueError("No questions provided for marking scheme generation")
+        
+        marks_per_question = total_marks // len(questions)
+        remaining_marks = total_marks % len(questions)
+        
+        questions_text = "\n".join([f"{i+1}. {q['question']}" for i, q in enumerate(questions)])
+        
+        user_prompt = f"""Create a detailed marking scheme for these {difficulty.lower()}-level lab experiment questions about {topic}.
+
+Questions:
+{questions_text}
+
+Total marks: {total_marks}
+Marks per question: approximately {marks_per_question}
+
+For each question, provide:
+1. Mark allocation breakdown (e.g., Method: X marks, Results: Y marks, Analysis: Z marks)
+2. Assessment criteria for each component
+3. Grade boundaries or performance indicators
+4. Bonus marks opportunities if applicable
+
+Create a professional marking rubric that ensures fair and consistent grading."""
+
+        try:
+            response = self.client.chat.completions.create(
+                model="gpt-3.5-turbo",
+                messages=[
+                    {"role": "system", "content": "You are an educational assessment expert creating detailed marking schemes for lab experiments. Ensure fair, comprehensive, and practical marking criteria."},
+                    {"role": "user", "content": user_prompt}
+                ],
+                max_tokens=1200,
+                temperature=0.2
+            )
+            
+            return response.choices[0].message.content.strip() if response.choices[0].message.content else "Unable to generate marking scheme"
+            
+        except Exception as e:
+            raise Exception(f"Marking scheme generation failed: {str(e)}")

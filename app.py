@@ -119,6 +119,41 @@ def format_questions_display(questions):
     
     return "\n\n".join(formatted)
 
+def generate_answer_key(topic, questions_markdown, difficulty):
+    """Generate answer key for the questions"""
+    # Get actual questions from data manager
+    questions = data_manager.get_all_questions()
+    if not questions:
+        return "Please generate questions first before creating an answer key.", "No questions available"
+    
+    if not topic.strip():
+        return "Please enter a valid experiment topic.", "Invalid topic"
+    
+    try:
+        answer_key = generator.generate_answer_key(topic, questions, difficulty)
+        return answer_key, "Answer key generated successfully!"
+    except Exception as e:
+        return f"Error generating answer key: {str(e)}", "Error occurred"
+
+def generate_marking_scheme(topic, questions_markdown, difficulty, total_marks=100):
+    """Generate marking scheme for the questions"""
+    # Get actual questions from data manager
+    questions = data_manager.get_all_questions()
+    if not questions:
+        return "Please generate questions first before creating a marking scheme.", "No questions available"
+    
+    if not topic.strip():
+        return "Please enter a valid experiment topic.", "Invalid topic"
+    
+    if total_marks < 10:
+        return "Total marks must be at least 10.", "Invalid marks"
+    
+    try:
+        marking_scheme = generator.generate_marking_scheme(topic, questions, difficulty, int(total_marks))
+        return marking_scheme, "Marking scheme generated successfully!"
+    except Exception as e:
+        return f"Error generating marking scheme: {str(e)}", "Error occurred"
+
 # Custom CSS for attractive styling
 css = """
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
@@ -196,6 +231,19 @@ css = """
     margin-bottom: 20px !important;
     font-size: 1.3em !important;
     text-shadow: 1px 1px 2px rgba(0,0,0,0.3) !important;
+}
+
+.input-section .section-title {
+    color: white !important;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5) !important;
+}
+
+.input-section label {
+    color: white !important;
+    font-weight: 600 !important;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3) !important;
+    margin-bottom: 8px !important;
+    display: block !important;
 }
 
 .love-signature {
@@ -310,6 +358,74 @@ input:focus, textarea:focus, select:focus {
 .glow {
     box-shadow: 0 0 20px rgba(102, 126, 234, 0.5) !important;
 }
+
+/* Additional Features Section */
+.additional-features {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    padding: 25px !important;
+    border-radius: 15px !important;
+    margin-top: 25px !important;
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3) !important;
+    border: none !important;
+}
+
+.additional-features .section-title {
+    color: white !important;
+    text-align: center !important;
+    margin-bottom: 25px !important;
+    font-size: 1.4em !important;
+}
+
+.answer-key-section, .marking-scheme-section {
+    background: rgba(255, 255, 255, 0.95) !important;
+    padding: 20px !important;
+    border-radius: 10px !important;
+    margin-top: 15px !important;
+    min-height: 300px !important;
+    color: #2c3e50 !important;
+}
+
+/* Tab styling */
+.tab-nav button {
+    background: rgba(255, 255, 255, 0.2) !important;
+    color: white !important;
+    border: 2px solid rgba(255, 255, 255, 0.3) !important;
+    border-radius: 8px !important;
+    margin-right: 10px !important;
+    padding: 10px 20px !important;
+    font-weight: 600 !important;
+}
+
+.tab-nav button.selected {
+    background: rgba(255, 255, 255, 0.9) !important;
+    color: #2c3e50 !important;
+    border-color: rgba(255, 255, 255, 0.8) !important;
+}
+
+/* Improved form field visibility */
+.input-section input, .input-section textarea, .input-section select {
+    background: rgba(255, 255, 255, 0.95) !important;
+    color: #2c3e50 !important;
+    font-weight: 500 !important;
+    border: 2px solid rgba(255, 255, 255, 0.5) !important;
+}
+
+.input-section input::placeholder, .input-section textarea::placeholder {
+    color: #7f8c8d !important;
+    opacity: 0.8 !important;
+}
+
+.additional-features input, .additional-features select {
+    background: rgba(255, 255, 255, 0.95) !important;
+    color: #2c3e50 !important;
+    font-weight: 500 !important;
+}
+
+.additional-features label {
+    color: white !important;
+    font-weight: 600 !important;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3) !important;
+}
 """
 
 # Create Gradio interface
@@ -365,6 +481,44 @@ with gr.Blocks(css=css, title="Lab Question Generator - AI-Powered Education Too
                         value="🎯 Click 'Generate Unique Questions' to create personalized lab questions for your students using AI magic!",
                         elem_classes=["results-section"]
                     )
+        
+        # Answer Key and Marking Scheme Section
+        with gr.Group(elem_classes=["additional-features"]):
+            gr.HTML("<h3 class='section-title'>🎓 Professional Assessment Tools</h3>")
+            
+            with gr.Row():
+                with gr.Column():
+                    total_marks_input = gr.Number(
+                        label="📊 Total Marks",
+                        value=100,
+                        minimum=10,
+                        maximum=500,
+                        precision=0
+                    )
+                    
+                with gr.Column():
+                    with gr.Row():
+                        answer_key_btn = gr.Button("🔑 Generate Answer Key", variant="secondary", elem_classes=["btn-secondary"])
+                        marking_scheme_btn = gr.Button("📋 Generate Marking Scheme", variant="secondary", elem_classes=["btn-secondary"])
+            
+            with gr.Tabs():
+                with gr.TabItem("🔑 Answer Key"):
+                    answer_key_output = gr.Markdown(
+                        value="Generate questions first, then click 'Generate Answer Key' to create detailed solutions and teaching notes.",
+                        elem_classes=["answer-key-section"]
+                    )
+                
+                with gr.TabItem("📋 Marking Scheme"):
+                    marking_scheme_output = gr.Markdown(
+                        value="Generate questions first, then click 'Generate Marking Scheme' to create a comprehensive grading rubric.",
+                        elem_classes=["marking-scheme-section"]
+                    )
+            
+            assessment_status = gr.Textbox(
+                label="📝 Assessment Tools Status",
+                interactive=False,
+                visible=False
+            )
     
         # Regeneration section
         with gr.Group(elem_classes=["regenerate-section"]):
@@ -442,6 +596,25 @@ with gr.Blocks(css=css, title="Lab Question Generator - AI-Powered Education Too
         lambda x, y: (gr.update(visible=True if x else False), gr.update(visible=True)),
         inputs=[txt_download, export_status],
         outputs=[txt_download, export_status]
+    )
+    
+    # Answer key and marking scheme event handlers
+    answer_key_btn.click(
+        fn=generate_answer_key,
+        inputs=[topic_input, questions_output, difficulty_input],
+        outputs=[answer_key_output, assessment_status]
+    ).then(
+        lambda: gr.update(visible=True),
+        outputs=[assessment_status]
+    )
+    
+    marking_scheme_btn.click(
+        fn=generate_marking_scheme,
+        inputs=[topic_input, questions_output, difficulty_input, total_marks_input],
+        outputs=[marking_scheme_output, assessment_status]
+    ).then(
+        lambda: gr.update(visible=True),
+        outputs=[assessment_status]
     )
 
 if __name__ == "__main__":
