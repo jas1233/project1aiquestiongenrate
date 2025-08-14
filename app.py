@@ -191,7 +191,7 @@ css = """
     border-radius: 8px !important;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
     border: 2px solid #e9ecef !important;
-    color: #2c3e50 !important;
+    color: #000000 !important;
 }
 
 .export-section {
@@ -214,24 +214,24 @@ css = """
 
 .title {
     text-align: center !important;
-    color: #2c3e50 !important;
+    color: #000000 !important;
     margin-bottom: 40px !important;
     font-size: 2.5em !important;
-    font-weight: 600 !important;
+    font-weight: 700 !important;
 }
 
 .section-title {
-    color: #2c3e50 !important;
-    font-weight: 600 !important;
+    color: #000000 !important;
+    font-weight: 700 !important;
     margin-bottom: 20px !important;
-    font-size: 1.3em !important;
+    font-size: 1.4em !important;
     border-left: 4px solid #007bff !important;
     padding-left: 15px !important;
 }
 
 .input-section label, .additional-features label {
-    color: #2c3e50 !important;
-    font-weight: 500 !important;
+    color: #000000 !important;
+    font-weight: 600 !important;
     margin-bottom: 8px !important;
     display: block !important;
 }
@@ -247,39 +247,25 @@ css = """
 }
 
 .love-text {
-    color: #2c3e50 !important;
+    color: #000000 !important;
     font-size: 1.1em !important;
-    font-weight: 500 !important;
+    font-weight: 600 !important;
     margin: 0 !important;
-    text-shadow: 1px 1px 2px rgba(0,0,0,0.1) !important;
 }
 
 .heart {
     color: #e74c3c !important;
     font-size: 1.2em !important;
-    animation: heartbeat 1.5s ease-in-out infinite !important;
 }
 
-@keyframes heartbeat {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.1); }
-    100% { transform: scale(1); }
-}
+
 
 /* Button Enhancements */
 button {
-    border-radius: 12px !important;
-    font-weight: 600 !important;
-    transition: all 0.3s ease !important;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.2) !important;
+    border-radius: 6px !important;
+    font-weight: 500 !important;
     border: none !important;
-    text-transform: uppercase !important;
-    letter-spacing: 1px !important;
-}
-
-button:hover {
-    transform: translateY(-3px) !important;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.3) !important;
+    box-shadow: none !important;
 }
 
 .btn-primary {
@@ -290,19 +276,11 @@ button:hover {
     border: none !important;
 }
 
-.btn-primary:hover {
-    background: #0056b3 !important;
-}
-
 .btn-secondary {
     background: #6c757d !important;
     color: white !important;
     padding: 12px 25px !important;
     border: none !important;
-}
-
-.btn-secondary:hover {
-    background: #5a6268 !important;
 }
 
 /* Input Field Enhancements */
@@ -344,21 +322,7 @@ input:focus, textarea:focus, select:focus {
     }
 }
 
-/* Floating Animation */
-.floating {
-    animation: floating 3s ease-in-out infinite !important;
-}
 
-@keyframes floating {
-    0% { transform: translateY(0px); }
-    50% { transform: translateY(-10px); }
-    100% { transform: translateY(0px); }
-}
-
-/* Glow Effect */
-.glow {
-    box-shadow: 0 0 20px rgba(102, 126, 234, 0.5) !important;
-}
 
 /* Additional Features Section */
 .additional-features {
@@ -371,19 +335,21 @@ input:focus, textarea:focus, select:focus {
 }
 
 .additional-features .section-title {
-    color: #2c3e50 !important;
+    color: #000000 !important;
     text-align: center !important;
     margin-bottom: 25px !important;
     font-size: 1.4em !important;
+    font-weight: 700 !important;
 }
 
 .answer-key-section, .marking-scheme-section {
-    background: rgba(255, 255, 255, 0.95) !important;
+    background: #ffffff !important;
     padding: 20px !important;
-    border-radius: 10px !important;
+    border-radius: 8px !important;
     margin-top: 15px !important;
     min-height: 300px !important;
-    color: #2c3e50 !important;
+    color: #000000 !important;
+    border: 2px solid #e9ecef !important;
 }
 
 /* Tab styling */
@@ -406,9 +372,9 @@ input:focus, textarea:focus, select:focus {
 /* Improved form field visibility */
 input, textarea, select {
     background: #ffffff !important;
-    color: #2c3e50 !important;
-    font-weight: 400 !important;
-    border: 2px solid #ced4da !important;
+    color: #000000 !important;
+    font-weight: 500 !important;
+    border: 2px solid #000000 !important;
     border-radius: 6px !important;
     padding: 12px !important;
     font-size: 14px !important;
@@ -421,21 +387,21 @@ input:focus, textarea:focus, select:focus {
 }
 
 input::placeholder, textarea::placeholder {
-    color: #6c757d !important;
+    color: #333333 !important;
     opacity: 1 !important;
 }
 """
 
 # Create Gradio interface
 with gr.Blocks(css=css, title="Lab Question Generator - AI-Powered Education Tool") as app:
-    with gr.Group(elem_classes=["main-content", "floating"]):
+    with gr.Group(elem_classes=["main-content"]):
         gr.HTML("""
         <div class='title'>
             Lab Experiment Question Generator
         </div>
         """)
         gr.HTML("""
-        <p style='text-align: center; color: #6c757d; font-size: 1.1em; margin-bottom: 30px; font-weight: 400;'>
+        <p style='text-align: center; color: #333333; font-size: 1.1em; margin-bottom: 30px; font-weight: 500;'>
             Generate unique but equivalent lab experiment questions for each student using AI
         </p>
         """)
