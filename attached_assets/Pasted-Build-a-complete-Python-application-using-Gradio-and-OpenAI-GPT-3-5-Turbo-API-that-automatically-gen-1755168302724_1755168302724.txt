@@ -1,0 +1,74 @@
+Build a complete Python application using Gradio and OpenAI GPT-3.5 Turbo API that automatically generates unique but equivalent lab experiment questions for each student.
+
+Requirements:
+
+OpenAI Integration
+
+Use my OpenAI API key stored as a variable OPENAI_API_KEY.
+
+Model: gpt-3.5-turbo (chat completion API).
+
+Core Functionality
+
+The app takes:
+
+Experiment Topic (string input)
+
+Number of Students (integer input)
+
+For each student, generate a unique but equivalent difficulty lab question.
+
+Ensure no two students get exactly the same wording.
+
+Maintain fairness in complexity and scope of the questions.
+
+Avoid overlaps while keeping learning objectives consistent.
+
+Advanced Features
+
+Option to set difficulty level: Easy, Medium, Hard.
+
+Option to export generated questions to CSV or TXT.
+
+Option to regenerate a specific student's question if the teacher clicks a “Regenerate” button.
+
+Add a seed parameter for reproducibility of questions if needed.
+
+Make it mobile-friendly in Gradio UI.
+
+Gradio UI Design
+
+Use Blocks for a clean layout.
+
+Section 1: Input (Topic, Number of Students, Difficulty)
+
+Section 2: Generated Questions (each labeled “Student X: …”)
+
+Buttons: “Generate”, “Regenerate for a Student”, “Export as CSV”
+
+Make UI responsive and styled.
+
+Backend Implementation
+
+Store generated questions in a Python list/dict with student IDs.
+
+Allow regeneration for a single student without affecting others.
+
+CSV export using Python’s csv module.
+
+Prompting Logic for GPT-3.5
+
+Use a system prompt ensuring GPT always produces equivalent difficulty questions. Example system prompt:
+
+You are an AI assistant generating unique lab experiment questions.  
+All questions must have equal difficulty, cover the same core learning objective,  
+and differ in wording and context. Avoid exact repeats. Keep them concise but clear.  
+
+
+Final Output
+
+A working Python script that runs locally or on Replit.
+
+Requirements.txt file with needed dependencies (gradio, openai).
+
+Example demo run with sample output.
