@@ -9,7 +9,7 @@ The application addresses the common educational challenge of creating fair asse
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
-Design preferences: Attractive, modern UI with vibrant colors and animations.
+Design preferences: Professional, minimalist design with simple colors and clear text visibility in all forms and fields.
 Personal branding: Include "Made with love by Jaskaranjeet Singh" signature.
 
 ## System Architecture

@@ -162,86 +162,76 @@ css = """
     max-width: 1400px !important;
     margin: auto !important;
     font-family: 'Poppins', sans-serif !important;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    background: #f8f9fa !important;
     min-height: 100vh !important;
     padding: 20px !important;
 }
 
 .main-content {
-    background: rgba(255, 255, 255, 0.95) !important;
-    border-radius: 20px !important;
-    backdrop-filter: blur(10px) !important;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1) !important;
+    background: #ffffff !important;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1) !important;
     padding: 30px !important;
     margin: 20px 0 !important;
+    border: 1px solid #e9ecef !important;
 }
 
 .input-section {
-    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%) !important;
+    background: #ffffff !important;
     padding: 25px !important;
-    border-radius: 15px !important;
+    border-radius: 8px !important;
     margin-bottom: 25px !important;
-    box-shadow: 0 10px 30px rgba(240, 147, 251, 0.3) !important;
-    border: none !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+    border: 2px solid #e9ecef !important;
 }
 
 .results-section {
-    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%) !important;
+    background: #ffffff !important;
     padding: 25px !important;
-    border-radius: 15px !important;
-    box-shadow: 0 10px 30px rgba(79, 172, 254, 0.3) !important;
-    border: none !important;
-    color: white !important;
+    border-radius: 8px !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+    border: 2px solid #e9ecef !important;
+    color: #2c3e50 !important;
 }
 
 .export-section {
-    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%) !important;
+    background: #f8f9fa !important;
     padding: 20px !important;
-    border-radius: 15px !important;
+    border-radius: 8px !important;
     margin-top: 25px !important;
-    box-shadow: 0 10px 30px rgba(67, 233, 123, 0.3) !important;
-    border: none !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+    border: 2px solid #e9ecef !important;
 }
 
 .regenerate-section {
-    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%) !important;
+    background: #f8f9fa !important;
     padding: 20px !important;
-    border-radius: 15px !important;
+    border-radius: 8px !important;
     margin-top: 20px !important;
-    box-shadow: 0 10px 30px rgba(250, 112, 154, 0.3) !important;
-    border: none !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+    border: 2px solid #e9ecef !important;
 }
 
 .title {
     text-align: center !important;
     color: #2c3e50 !important;
     margin-bottom: 40px !important;
-    font-size: 3em !important;
-    font-weight: 700 !important;
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.1) !important;
-    background: linear-gradient(45deg, #667eea, #764ba2) !important;
-    -webkit-background-clip: text !important;
-    -webkit-text-fill-color: transparent !important;
-    background-clip: text !important;
+    font-size: 2.5em !important;
+    font-weight: 600 !important;
 }
 
 .section-title {
-    color: white !important;
+    color: #2c3e50 !important;
     font-weight: 600 !important;
     margin-bottom: 20px !important;
     font-size: 1.3em !important;
-    text-shadow: 1px 1px 2px rgba(0,0,0,0.3) !important;
+    border-left: 4px solid #007bff !important;
+    padding-left: 15px !important;
 }
 
-.input-section .section-title {
-    color: white !important;
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.5) !important;
-}
-
-.input-section label {
-    color: white !important;
-    font-weight: 600 !important;
-    text-shadow: 1px 1px 2px rgba(0,0,0,0.3) !important;
+.input-section label, .additional-features label {
+    color: #2c3e50 !important;
+    font-weight: 500 !important;
     margin-bottom: 8px !important;
     display: block !important;
 }
@@ -250,9 +240,10 @@ css = """
     text-align: center !important;
     margin-top: 30px !important;
     padding: 20px !important;
-    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%) !important;
-    border-radius: 15px !important;
-    box-shadow: 0 10px 30px rgba(255, 154, 158, 0.3) !important;
+    background: #f8f9fa !important;
+    border-radius: 8px !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+    border: 2px solid #e9ecef !important;
 }
 
 .love-text {
@@ -292,16 +283,26 @@ button:hover {
 }
 
 .btn-primary {
-    background: linear-gradient(45deg, #667eea, #764ba2) !important;
+    background: #007bff !important;
     color: white !important;
     padding: 15px 30px !important;
     font-size: 1.1em !important;
+    border: none !important;
+}
+
+.btn-primary:hover {
+    background: #0056b3 !important;
 }
 
 .btn-secondary {
-    background: linear-gradient(45deg, #f093fb, #f5576c) !important;
+    background: #6c757d !important;
     color: white !important;
     padding: 12px 25px !important;
+    border: none !important;
+}
+
+.btn-secondary:hover {
+    background: #5a6268 !important;
 }
 
 /* Input Field Enhancements */
@@ -361,16 +362,16 @@ input:focus, textarea:focus, select:focus {
 
 /* Additional Features Section */
 .additional-features {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    background: #ffffff !important;
     padding: 25px !important;
-    border-radius: 15px !important;
+    border-radius: 8px !important;
     margin-top: 25px !important;
-    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3) !important;
-    border: none !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+    border: 2px solid #e9ecef !important;
 }
 
 .additional-features .section-title {
-    color: white !important;
+    color: #2c3e50 !important;
     text-align: center !important;
     margin-bottom: 25px !important;
     font-size: 1.4em !important;
@@ -403,28 +404,25 @@ input:focus, textarea:focus, select:focus {
 }
 
 /* Improved form field visibility */
-.input-section input, .input-section textarea, .input-section select {
-    background: rgba(255, 255, 255, 0.95) !important;
+input, textarea, select {
+    background: #ffffff !important;
     color: #2c3e50 !important;
-    font-weight: 500 !important;
-    border: 2px solid rgba(255, 255, 255, 0.5) !important;
+    font-weight: 400 !important;
+    border: 2px solid #ced4da !important;
+    border-radius: 6px !important;
+    padding: 12px !important;
+    font-size: 14px !important;
 }
 
-.input-section input::placeholder, .input-section textarea::placeholder {
-    color: #7f8c8d !important;
-    opacity: 0.8 !important;
+input:focus, textarea:focus, select:focus {
+    border-color: #007bff !important;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1) !important;
+    outline: none !important;
 }
 
-.additional-features input, .additional-features select {
-    background: rgba(255, 255, 255, 0.95) !important;
-    color: #2c3e50 !important;
-    font-weight: 500 !important;
-}
-
-.additional-features label {
-    color: white !important;
-    font-weight: 600 !important;
-    text-shadow: 1px 1px 2px rgba(0,0,0,0.3) !important;
+input::placeholder, textarea::placeholder {
+    color: #6c757d !important;
+    opacity: 1 !important;
 }
 """
 
@@ -432,64 +430,64 @@ input:focus, textarea:focus, select:focus {
 with gr.Blocks(css=css, title="Lab Question Generator - AI-Powered Education Tool") as app:
     with gr.Group(elem_classes=["main-content", "floating"]):
         gr.HTML("""
-        <div class='title glow'>
-            🧪✨ Lab Experiment Question Generator ✨🧪
+        <div class='title'>
+            Lab Experiment Question Generator
         </div>
         """)
         gr.HTML("""
-        <p style='text-align: center; color: #5a5a5a; font-size: 1.2em; margin-bottom: 30px; font-weight: 400;'>
-            Transform education with AI-powered unique lab questions for every student
+        <p style='text-align: center; color: #6c757d; font-size: 1.1em; margin-bottom: 30px; font-weight: 400;'>
+            Generate unique but equivalent lab experiment questions for each student using AI
         </p>
         """)
         
         with gr.Row():
             with gr.Column(scale=1):
                 with gr.Group(elem_classes=["input-section"]):
-                    gr.HTML("<h3 class='section-title'>📝 Input Parameters</h3>")
+                    gr.HTML("<h3 class='section-title'>Input Parameters</h3>")
                     topic_input = gr.Textbox(
-                        label="🔬 Experiment Topic",
+                        label="Experiment Topic",
                         placeholder="e.g., Pendulum Motion, Chemical Reactions, Optics, Electromagnetics...",
                         lines=2
                     )
                     
                     with gr.Row():
                         num_students_input = gr.Number(
-                            label="👥 Number of Students",
+                            label="Number of Students",
                             value=5,
                             minimum=1,
                             maximum=50,
                             precision=0
                         )
                         difficulty_input = gr.Dropdown(
-                            label="📊 Difficulty Level",
+                            label="Difficulty Level",
                             choices=["Easy", "Medium", "Hard"],
                             value="Medium"
                         )
                     
                     seed_input = gr.Number(
-                        label="🎲 Seed (optional, for reproducibility)",
+                        label="Seed (optional, for reproducibility)",
                         value=None,
                         precision=0
                     )
                     
-                    generate_btn = gr.Button("🚀 Generate Unique Questions", variant="primary", size="lg", elem_classes=["btn-primary"])
+                    generate_btn = gr.Button("Generate Questions", variant="primary", size="lg", elem_classes=["btn-primary"])
             
             with gr.Column(scale=2):
                 with gr.Group(elem_classes=["results-section"]):
-                    gr.HTML("<h3 class='section-title'>📋 Generated Questions</h3>")
+                    gr.HTML("<h3 class='section-title'>Generated Questions</h3>")
                     questions_output = gr.Markdown(
-                        value="🎯 Click 'Generate Unique Questions' to create personalized lab questions for your students using AI magic!",
+                        value="Click 'Generate Questions' to create unique lab questions for your students.",
                         elem_classes=["results-section"]
                     )
         
         # Answer Key and Marking Scheme Section
         with gr.Group(elem_classes=["additional-features"]):
-            gr.HTML("<h3 class='section-title'>🎓 Professional Assessment Tools</h3>")
+            gr.HTML("<h3 class='section-title'>Professional Assessment Tools</h3>")
             
             with gr.Row():
                 with gr.Column():
                     total_marks_input = gr.Number(
-                        label="📊 Total Marks",
+                        label="Total Marks",
                         value=100,
                         minimum=10,
                         maximum=500,
@@ -498,58 +496,58 @@ with gr.Blocks(css=css, title="Lab Question Generator - AI-Powered Education Too
                     
                 with gr.Column():
                     with gr.Row():
-                        answer_key_btn = gr.Button("🔑 Generate Answer Key", variant="secondary", elem_classes=["btn-secondary"])
-                        marking_scheme_btn = gr.Button("📋 Generate Marking Scheme", variant="secondary", elem_classes=["btn-secondary"])
+                        answer_key_btn = gr.Button("Generate Answer Key", variant="secondary", elem_classes=["btn-secondary"])
+                        marking_scheme_btn = gr.Button("Generate Marking Scheme", variant="secondary", elem_classes=["btn-secondary"])
             
             with gr.Tabs():
-                with gr.TabItem("🔑 Answer Key"):
+                with gr.TabItem("Answer Key"):
                     answer_key_output = gr.Markdown(
                         value="Generate questions first, then click 'Generate Answer Key' to create detailed solutions and teaching notes.",
                         elem_classes=["answer-key-section"]
                     )
                 
-                with gr.TabItem("📋 Marking Scheme"):
+                with gr.TabItem("Marking Scheme"):
                     marking_scheme_output = gr.Markdown(
                         value="Generate questions first, then click 'Generate Marking Scheme' to create a comprehensive grading rubric.",
                         elem_classes=["marking-scheme-section"]
                     )
             
             assessment_status = gr.Textbox(
-                label="📝 Assessment Tools Status",
+                label="Assessment Tools Status",
                 interactive=False,
                 visible=False
             )
     
         # Regeneration section
         with gr.Group(elem_classes=["regenerate-section"]):
-            gr.HTML("<h3 class='section-title'>🔄 Regenerate Individual Question</h3>")
+            gr.HTML("<h3 class='section-title'>Regenerate Individual Question</h3>")
             with gr.Row():
                 student_dropdown = gr.Dropdown(
-                    label="🎓 Select Student",
+                    label="Select Student",
                     choices=[],
                     value=None
                 )
-                regenerate_btn = gr.Button("🔄 Regenerate Question", variant="secondary", elem_classes=["btn-secondary"])
+                regenerate_btn = gr.Button("Regenerate Question", variant="secondary", elem_classes=["btn-secondary"])
             
             regenerate_status = gr.Textbox(
-                label="✨ Regeneration Status",
+                label="Regeneration Status",
                 interactive=False,
                 visible=False
             )
         
         # Export section
         with gr.Group(elem_classes=["export-section"]):
-            gr.HTML("<h3 class='section-title'>💾 Export Your Questions</h3>")
+            gr.HTML("<h3 class='section-title'>Export Options</h3>")
             with gr.Row():
-                export_csv_btn = gr.Button("📊 Download as CSV", variant="secondary", elem_classes=["btn-secondary"])
-                export_txt_btn = gr.Button("📄 Download as TXT", variant="secondary", elem_classes=["btn-secondary"])
+                export_csv_btn = gr.Button("Export as CSV", variant="secondary", elem_classes=["btn-secondary"])
+                export_txt_btn = gr.Button("Export as TXT", variant="secondary", elem_classes=["btn-secondary"])
             
             with gr.Row():
-                csv_download = gr.File(label="📥 CSV Download", visible=False)
-                txt_download = gr.File(label="📥 TXT Download", visible=False)
+                csv_download = gr.File(label="CSV Download", visible=False)
+                txt_download = gr.File(label="TXT Download", visible=False)
             
             export_status = gr.Textbox(
-                label="📤 Export Status",
+                label="Export Status",
                 interactive=False,
                 visible=False
             )
