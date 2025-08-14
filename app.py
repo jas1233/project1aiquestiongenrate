@@ -119,132 +119,296 @@ def format_questions_display(questions):
     
     return "\n\n".join(formatted)
 
-# Custom CSS for styling
+# Custom CSS for attractive styling
 css = """
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
 .gradio-container {
-    max-width: 1200px !important;
+    max-width: 1400px !important;
     margin: auto !important;
+    font-family: 'Poppins', sans-serif !important;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    min-height: 100vh !important;
+    padding: 20px !important;
+}
+
+.main-content {
+    background: rgba(255, 255, 255, 0.95) !important;
+    border-radius: 20px !important;
+    backdrop-filter: blur(10px) !important;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1) !important;
+    padding: 30px !important;
+    margin: 20px 0 !important;
 }
 
 .input-section {
-    background: #f8f9fa;
-    padding: 20px;
-    border-radius: 10px;
-    margin-bottom: 20px;
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%) !important;
+    padding: 25px !important;
+    border-radius: 15px !important;
+    margin-bottom: 25px !important;
+    box-shadow: 0 10px 30px rgba(240, 147, 251, 0.3) !important;
+    border: none !important;
 }
 
 .results-section {
-    background: #ffffff;
-    padding: 20px;
-    border-radius: 10px;
-    border: 1px solid #e9ecef;
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%) !important;
+    padding: 25px !important;
+    border-radius: 15px !important;
+    box-shadow: 0 10px 30px rgba(79, 172, 254, 0.3) !important;
+    border: none !important;
+    color: white !important;
 }
 
 .export-section {
-    background: #e8f5e8;
-    padding: 15px;
-    border-radius: 10px;
-    margin-top: 20px;
+    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%) !important;
+    padding: 20px !important;
+    border-radius: 15px !important;
+    margin-top: 25px !important;
+    box-shadow: 0 10px 30px rgba(67, 233, 123, 0.3) !important;
+    border: none !important;
 }
 
 .regenerate-section {
-    background: #fff3cd;
-    padding: 15px;
-    border-radius: 10px;
-    margin-top: 15px;
+    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%) !important;
+    padding: 20px !important;
+    border-radius: 15px !important;
+    margin-top: 20px !important;
+    box-shadow: 0 10px 30px rgba(250, 112, 154, 0.3) !important;
+    border: none !important;
 }
 
 .title {
-    text-align: center;
-    color: #2c3e50;
-    margin-bottom: 30px;
+    text-align: center !important;
+    color: #2c3e50 !important;
+    margin-bottom: 40px !important;
+    font-size: 3em !important;
+    font-weight: 700 !important;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1) !important;
+    background: linear-gradient(45deg, #667eea, #764ba2) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
 }
 
 .section-title {
-    color: #34495e;
-    font-weight: bold;
-    margin-bottom: 15px;
+    color: white !important;
+    font-weight: 600 !important;
+    margin-bottom: 20px !important;
+    font-size: 1.3em !important;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3) !important;
+}
+
+.love-signature {
+    text-align: center !important;
+    margin-top: 30px !important;
+    padding: 20px !important;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%) !important;
+    border-radius: 15px !important;
+    box-shadow: 0 10px 30px rgba(255, 154, 158, 0.3) !important;
+}
+
+.love-text {
+    color: #2c3e50 !important;
+    font-size: 1.1em !important;
+    font-weight: 500 !important;
+    margin: 0 !important;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1) !important;
+}
+
+.heart {
+    color: #e74c3c !important;
+    font-size: 1.2em !important;
+    animation: heartbeat 1.5s ease-in-out infinite !important;
+}
+
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+/* Button Enhancements */
+button {
+    border-radius: 12px !important;
+    font-weight: 600 !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2) !important;
+    border: none !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+}
+
+button:hover {
+    transform: translateY(-3px) !important;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3) !important;
+}
+
+.btn-primary {
+    background: linear-gradient(45deg, #667eea, #764ba2) !important;
+    color: white !important;
+    padding: 15px 30px !important;
+    font-size: 1.1em !important;
+}
+
+.btn-secondary {
+    background: linear-gradient(45deg, #f093fb, #f5576c) !important;
+    color: white !important;
+    padding: 12px 25px !important;
+}
+
+/* Input Field Enhancements */
+input, textarea, select {
+    border-radius: 10px !important;
+    border: 2px solid rgba(255,255,255,0.3) !important;
+    background: rgba(255,255,255,0.9) !important;
+    padding: 15px !important;
+    font-size: 14px !important;
+    transition: all 0.3s ease !important;
+    backdrop-filter: blur(5px) !important;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: rgba(255,255,255,0.8) !important;
+    box-shadow: 0 0 20px rgba(255,255,255,0.5) !important;
+    outline: none !important;
+    background: rgba(255,255,255,1) !important;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .gradio-container {
+        padding: 10px !important;
+    }
+    
+    .title {
+        font-size: 2.2em !important;
+    }
+    
+    .main-content {
+        padding: 20px !important;
+        margin: 10px 0 !important;
+    }
+    
+    .input-section, .results-section, .export-section, .regenerate-section {
+        padding: 20px !important;
+        margin-bottom: 20px !important;
+    }
+}
+
+/* Floating Animation */
+.floating {
+    animation: floating 3s ease-in-out infinite !important;
+}
+
+@keyframes floating {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+/* Glow Effect */
+.glow {
+    box-shadow: 0 0 20px rgba(102, 126, 234, 0.5) !important;
 }
 """
 
 # Create Gradio interface
-with gr.Blocks(css=css, title="Lab Question Generator") as app:
-    gr.HTML("<h1 class='title'>🧪 Lab Experiment Question Generator</h1>")
-    gr.HTML("<p style='text-align: center; color: #7f8c8d;'>Generate unique but equivalent lab experiment questions for each student using AI</p>")
-    
-    with gr.Row():
-        with gr.Column(scale=1):
-            gr.HTML("<h3 class='section-title'>📝 Input Parameters</h3>")
-            with gr.Group(elem_classes=["input-section"]):
-                topic_input = gr.Textbox(
-                    label="Experiment Topic",
-                    placeholder="e.g., Pendulum Motion, Chemical Reactions, Optics...",
-                    lines=2
-                )
-                
-                with gr.Row():
-                    num_students_input = gr.Number(
-                        label="Number of Students",
-                        value=5,
-                        minimum=1,
-                        maximum=50,
+with gr.Blocks(css=css, title="Lab Question Generator - AI-Powered Education Tool") as app:
+    with gr.Group(elem_classes=["main-content", "floating"]):
+        gr.HTML("""
+        <div class='title glow'>
+            🧪✨ Lab Experiment Question Generator ✨🧪
+        </div>
+        """)
+        gr.HTML("""
+        <p style='text-align: center; color: #5a5a5a; font-size: 1.2em; margin-bottom: 30px; font-weight: 400;'>
+            Transform education with AI-powered unique lab questions for every student
+        </p>
+        """)
+        
+        with gr.Row():
+            with gr.Column(scale=1):
+                with gr.Group(elem_classes=["input-section"]):
+                    gr.HTML("<h3 class='section-title'>📝 Input Parameters</h3>")
+                    topic_input = gr.Textbox(
+                        label="🔬 Experiment Topic",
+                        placeholder="e.g., Pendulum Motion, Chemical Reactions, Optics, Electromagnetics...",
+                        lines=2
+                    )
+                    
+                    with gr.Row():
+                        num_students_input = gr.Number(
+                            label="👥 Number of Students",
+                            value=5,
+                            minimum=1,
+                            maximum=50,
+                            precision=0
+                        )
+                        difficulty_input = gr.Dropdown(
+                            label="📊 Difficulty Level",
+                            choices=["Easy", "Medium", "Hard"],
+                            value="Medium"
+                        )
+                    
+                    seed_input = gr.Number(
+                        label="🎲 Seed (optional, for reproducibility)",
+                        value=None,
                         precision=0
                     )
-                    difficulty_input = gr.Dropdown(
-                        label="Difficulty Level",
-                        choices=["Easy", "Medium", "Hard"],
-                        value="Medium"
+                    
+                    generate_btn = gr.Button("🚀 Generate Unique Questions", variant="primary", size="lg", elem_classes=["btn-primary"])
+            
+            with gr.Column(scale=2):
+                with gr.Group(elem_classes=["results-section"]):
+                    gr.HTML("<h3 class='section-title'>📋 Generated Questions</h3>")
+                    questions_output = gr.Markdown(
+                        value="🎯 Click 'Generate Unique Questions' to create personalized lab questions for your students using AI magic!",
+                        elem_classes=["results-section"]
                     )
-                
-                seed_input = gr.Number(
-                    label="Seed (optional, for reproducibility)",
-                    value=None,
-                    precision=0
-                )
-                
-                generate_btn = gr.Button("🚀 Generate Questions", variant="primary", size="lg")
-        
-        with gr.Column(scale=2):
-            gr.HTML("<h3 class='section-title'>📋 Generated Questions</h3>")
-            with gr.Group(elem_classes=["results-section"]):
-                questions_output = gr.Markdown(
-                    value="Click 'Generate Questions' to create unique lab questions for your students.",
-                    elem_classes=["results-section"]
-                )
     
-    # Regeneration section
-    with gr.Group(elem_classes=["regenerate-section"]):
-        gr.HTML("<h3 class='section-title'>🔄 Regenerate Individual Question</h3>")
-        with gr.Row():
-            student_dropdown = gr.Dropdown(
-                label="Select Student",
-                choices=[],
-                value=None
+        # Regeneration section
+        with gr.Group(elem_classes=["regenerate-section"]):
+            gr.HTML("<h3 class='section-title'>🔄 Regenerate Individual Question</h3>")
+            with gr.Row():
+                student_dropdown = gr.Dropdown(
+                    label="🎓 Select Student",
+                    choices=[],
+                    value=None
+                )
+                regenerate_btn = gr.Button("🔄 Regenerate Question", variant="secondary", elem_classes=["btn-secondary"])
+            
+            regenerate_status = gr.Textbox(
+                label="✨ Regeneration Status",
+                interactive=False,
+                visible=False
             )
-            regenerate_btn = gr.Button("🔄 Regenerate", variant="secondary")
         
-        regenerate_status = gr.Textbox(
-            label="Regeneration Status",
-            interactive=False,
-            visible=False
-        )
-    
-    # Export section
-    with gr.Group(elem_classes=["export-section"]):
-        gr.HTML("<h3 class='section-title'>💾 Export Options</h3>")
-        with gr.Row():
-            export_csv_btn = gr.Button("📊 Export as CSV", variant="secondary")
-            export_txt_btn = gr.Button("📄 Export as TXT", variant="secondary")
+        # Export section
+        with gr.Group(elem_classes=["export-section"]):
+            gr.HTML("<h3 class='section-title'>💾 Export Your Questions</h3>")
+            with gr.Row():
+                export_csv_btn = gr.Button("📊 Download as CSV", variant="secondary", elem_classes=["btn-secondary"])
+                export_txt_btn = gr.Button("📄 Download as TXT", variant="secondary", elem_classes=["btn-secondary"])
+            
+            with gr.Row():
+                csv_download = gr.File(label="📥 CSV Download", visible=False)
+                txt_download = gr.File(label="📥 TXT Download", visible=False)
+            
+            export_status = gr.Textbox(
+                label="📤 Export Status",
+                interactive=False,
+                visible=False
+            )
         
-        with gr.Row():
-            csv_download = gr.File(label="CSV Download", visible=False)
-            txt_download = gr.File(label="TXT Download", visible=False)
-        
-        export_status = gr.Textbox(
-            label="Export Status",
-            interactive=False,
-            visible=False
-        )
+        # Love signature
+        with gr.Group(elem_classes=["love-signature"]):
+            gr.HTML("""
+            <div class='love-text'>
+                Made with <span class='heart'>❤️</span> by <strong>Jaskaranjeet Singh</strong>
+                <br>
+                <small style='opacity: 0.8;'>Empowering education through AI innovation</small>
+            </div>
+            """)
     
     # Event handlers
     generate_btn.click(
