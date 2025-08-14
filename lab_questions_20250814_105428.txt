@@ -1,0 +1,31 @@
+============================================================
+LAB EXPERIMENT QUESTIONS
+============================================================
+
+Topic: ohms law
+Difficulty Level: Medium
+Total Students: 5
+Generated on: 2025-08-14 10:54:28
+
+------------------------------------------------------------
+QUESTIONS
+------------------------------------------------------------
+
+Student 1:
+In a lab setting, if a resistor with a resistance of 100 ohms is connected to a 12-volt battery, what current would flow through the circuit according to Ohm's Law?
+
+Student 2:
+In a lab experiment, if a 200-ohm resistor is connected to a power supply that delivers 24 volts, what would be the current passing through the circuit according to Ohm's Law?
+
+Student 3:
+In a lab experiment, if a student uses a resistor with an unknown resistance value connected to a 9-volt battery and measures a current of 0.3 amperes flowing through the circuit, what would be the resistance of the resistor according to Ohm's Law?
+
+Student 4:
+During a lab experiment, a student connects a resistor to a variable power supply. If the student observes that increasing the voltage across the resistor results in a proportional increase in the current passing through it, which law is being demonstrated in this experiment, and how would you mathematically express this relationship?
+
+Student 5:
+In a lab setting, if a resistor is connected to a battery and the current passing through the circuit is measured to be 0.5 amperes when a voltage of 6 volts is applied, what is the resistance of the resistor according to Ohm's Law?
+
+------------------------------------------------------------
+END OF QUESTIONS
+============================================================
