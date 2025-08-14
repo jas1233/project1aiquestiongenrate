@@ -194,6 +194,14 @@ css = """
     color: #000000 !important;
 }
 
+.results-section * {
+    color: #000000 !important;
+}
+
+.results-section p, .results-section div, .results-section span {
+    color: #000000 !important;
+}
+
 .export-section {
     background: #f8f9fa !important;
     padding: 20px !important;
@@ -352,6 +360,15 @@ input:focus, textarea:focus, select:focus {
     border: 2px solid #e9ecef !important;
 }
 
+.answer-key-section *, .marking-scheme-section * {
+    color: #000000 !important;
+}
+
+.answer-key-section p, .answer-key-section div, .answer-key-section span,
+.marking-scheme-section p, .marking-scheme-section div, .marking-scheme-section span {
+    color: #000000 !important;
+}
+
 /* Tab styling */
 .tab-nav button {
     background: rgba(255, 255, 255, 0.2) !important;
@@ -389,6 +406,22 @@ input:focus, textarea:focus, select:focus {
 input::placeholder, textarea::placeholder {
     color: #333333 !important;
     opacity: 1 !important;
+}
+
+/* Force all markdown content to be black */
+.gradio-markdown, .gradio-markdown * {
+    color: #000000 !important;
+}
+
+.gradio-markdown p, .gradio-markdown div, .gradio-markdown span,
+.gradio-markdown h1, .gradio-markdown h2, .gradio-markdown h3,
+.gradio-markdown h4, .gradio-markdown h5, .gradio-markdown h6 {
+    color: #000000 !important;
+}
+
+/* Textbox outputs */
+.gradio-textbox, .gradio-textbox * {
+    color: #000000 !important;
 }
 """
 
